@@ -38,11 +38,12 @@ Results in:
 ```
 
 ### Visualisation of the molecule (HTML alignment visualisation)
+
 ```
 # Obtain the span of the molecule, (Where on the reference does the molecule map)
 chrom, start_span, end_span = pits.getListSpanningCoordinates(
     itertools.chain.from_iterable( molecule ))
-
+```
 # Create header which indicates where the molecule maps:
 ```
 html = f"<h3>{chrom}:{start_span}-{end_span}</h3>"
