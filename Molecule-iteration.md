@@ -43,9 +43,7 @@ Results in:
 # Obtain the span of the molecule, (Where on the reference does the molecule map)
 chrom, start_span, end_span = pits.getListSpanningCoordinates(
     itertools.chain.from_iterable( molecule ))
-```
 # Create header which indicates where the molecule maps:
-```
 html = f"<h3>{chrom}:{start_span}-{end_span}</h3>"
 for i,(random_primer, reads) in enumerate( ut.molecule_to_random_primer_dict(molecule).items()): 
     html+=av.visualise_molecule(
