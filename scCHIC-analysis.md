@@ -1,0 +1,62 @@
+To obtain a count table the following steps have to performed:
+- Demultiplexing 
+- Adapter trimming
+- Mapping
+- Molecule assignment
+- Count table generation
+
+## Demultiplexing
+Demultiplexing adds UMI, cell, sample and sequencing index information to the header of the FastQ file. This information is later used to figure out which reads belong to the same molecule and to what cell every molecule belongs. The demultiplexer uses barcodes available in the [barcodes folder](https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/modularDemultiplexer/barcodes). The right set of barcodes is automatically detected if -use is not supplied.
+
+Assume you are located in a directory with fastq files:
+```
+example_HYLVHBGX5_S7_L001_R1_001.fastq.gz
+example_HYLVHBGX5_S7_L001_R2_001.fastq.gz
+example_HYLVHBGX5_S7_L002_R1_001.fastq.gz
+example_HYLVHBGX5_S7_L002_R2_001.fastq.gz
+example_HYLVHBGX5_S7_L003_R1_001.fastq.gz
+example_HYLVHBGX5_S7_L003_R2_001.fastq.gz
+example_HYLVHBGX5_S7_L004_R1_001.fastq.gz
+```
+
+To then autodetect the right barcodes and demultiplex run:
+```
+demux.py *.gz --y -merge _
+```
+
+This will create a folder ./raw_demultiplexed
+Inside the folder there will be 4 files:
+```
+demultiplexedR1.fastq.gz # accepted and demultiplexed R1 reads
+demultiplexedR2.fastq.gz # accepted and demultiplexed R2 reads
+rejectsR1.fastq.gz # rejected R1 reads
+rejectsR2.fastq.gz # rejected R2 reads
+```
+## Adapter trimming
+removes residual primers, this improves mapping performance:
+```
+cutadapt -o trimmed.R1.fastq.gz -p trimmed.R2.fastq.gz demultiplexedR1.fastq.gz demultiplexedR2.fastq.gz -m 3 -a "IlluminaSmallAdapterConcatBait=GGAACTCCAGTCACNNNNNNATCTCGTATGCCGTCTTCTGCTT" -a "IlluminaIndexAdapter=GGAATTCTCGGGTGCCAAGGAACTCCAGTCACN{{6}}ATCTCGTATGCCGTCTTCTGCTTG"  -A "IlluminaPairedEndPCRPrimer2.0=AGATCGGAAGAGCGN{{6}}CAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG;min_overlap=5" -A "universalPrimer=GATCGTCGGACTGTAGAACTCTGAACGTGTAGATCTCGGTGGTCGCCGTATCATT;min_overlap=5" -a  "IlluminaGEX=TTTTTAATGATACGGCGACCACCGAGATCTACACGTTCAGAGTTCTACAGTCCGACGATC;min_overlap=5" -a "IlluminaMultiplexingPCRPrimer=GGAACTCCAGTCACN{{6}}TCTCGTATGCCGTCTTCTGCTTG;min_overlap=5" -A "Aseq=TGGCACCCGAGAATTCCA" -a "Aseq=TGGCACCCGAGAATTCCA"  -a "illuminaSmallRNAAdapter=TCGTATGCCGTCTTCTGCTTGT"
+```
+
+## Mapping
+The trimmed fastq files can now be mapped using a mapper of your choice. In this example we will use BWA.
+```
+bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -Sb - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
+mv ./sorted.unfinished.bam ./sorted.bam; 
+samtools index ./sorted.bam; rm ./unsorted.bam'; cd ..;
+```
+
+## Molecule assignment 
+For every fragment in sorted.bam find scCHIC seq fragments and deduplicate these. Fragments with the same cell barcode, umi, library and strand and starting within a range of 5 bp from each other are assumed to belong to the same molecule. The mnase cut site location is expected to be between the first base (Usually an A) this A is part of the sequencing adapter, and the second base (Usually a T). The cut site location is recorded into the DS tag. When alleles are specified using -alleles, the molecule assignment is split up by allele, this means that if two fragments map to the same location and share the same umi, but contain SNPs which indicate differing alleles, the reads are not assigned to the same molecule. For every fragment the ligation sequence is recorded into the RZ tag.
+```
+universalBamTagger.py --chic --ftag -moleculeRadius 5  -o ./tagged sorted.bam
+```
+## Count table
+
+```
+bamToCountTable.py -minMQ 30 ./tagged/sorted.bam -o ./count_table.csv -sampleTags SM -bin 10_000 -binTag DS --dedup
+```
+
+
+
+
