@@ -23,6 +23,8 @@ To then autodetect the right barcodes and demultiplex run:
 ```
 demux.py *.gz --y -merge _
 ```
+It can be useful to additionally supply ```-hd 1```, which will assign fragments with a single differing base to the closest cell barcode. This gains 5~20% of demultiplexed reads. The effect can be assessed by running with ```-hd 1``` but not supplying the ```--y```, this will perform a dry run on a small subset of reads.
+
 
 This will create a folder ./raw_demultiplexed
 Inside the folder there will be 4 files:
