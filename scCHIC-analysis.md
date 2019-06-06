@@ -45,7 +45,7 @@ The trimmed fastq files can now be mapped using a mapper of your choice. In this
 ```
 bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -Sb - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
 mv ./sorted.unfinished.bam ./sorted.bam; 
-samtools index ./sorted.bam; rm ./unsorted.bam'; cd ..;
+samtools index ./sorted.bam; rm ./unsorted.bam';
 ```
 
 ## Molecule assignment 
