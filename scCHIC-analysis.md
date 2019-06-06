@@ -55,7 +55,7 @@ universalBamTagger.py --chic --ftag -moleculeRadius 5  -o ./tagged sorted.bam
 The MNase cuts around locations where a selected histone mark is present, preferably between A/T bases. The digested fragments are ligated to the blunt end of the adapter. 
 The cut site is defined as the genomic mapping location of the second base in read 1. In case of mapping to the antisense strand this corresponds to the before last base of the read 1 sequence stored in the BAM file. The ligation motif is defined as the two bases flanking the MNase cut site. 
 
-The starting location of R2 a result of random priming, this means that for a single molecule there can be multiple mapping locations for R2 which are indicative of multiple RT copies from the same RNA template.
+The starting location of read 2 of every fragment is the result of random priming, this means that for a single molecule there can be multiple mapping locations for R2 which are indicative of multiple RT copies from the same RNA template.
 
 ## Count table
 The locations of the MNase cut sites can be binned into bins of a given size. In this example 100kb
