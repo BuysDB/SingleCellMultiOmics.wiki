@@ -53,12 +53,15 @@ The aim of this step is to, for every fragment in sorted.bam find scCHIC seq fra
 ```
 universalBamTagger.py --chic --ftag -moleculeRadius 5  -o ./tagged sorted.bam
 ```
+
+![Single cell chic seq molecule reads](http://buysdb.nl/images/ext/scCHICMolecule.png)
+
 ### Technical explanation
 The MNase cuts around locations where a selected histone mark is present, preferably between A/T bases. The digested fragments are ligated to the blunt end of the adapter. 
 The cut site is defined as the genomic mapping location of the second base in read 1. In case of mapping to the antisense strand this corresponds to the before last base of the read 1 sequence stored in the BAM file. The ligation motif is defined as the two bases flanking the MNase cut site. Read 2 is not required to assign a MNase cut site to the fragment as long as R1 contains a sequence which maps it uniquely to the reference genome used. To make sure we always obtain all fragments from a single location within reasonable memory bounds [PySamIterators](https://github.com/BuysDB/pysamiterators) is used to traverse over all read pairs.
 
 The starting location of read 2 of every fragment is the result of random priming, this means that for a single molecule there can be multiple mapping locations for R2 which are indicative of multiple RT copies from the same RNA template.
-![Single cell chic seq molecule reads](http://buysdb.nl/images/ext/scCHICMolecule.png)
+
 
 
 ## Count table
