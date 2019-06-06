@@ -47,14 +47,25 @@ samtools index ./sorted.bam; rm ./unsorted.bam'; cd ..;
 ```
 
 ## Molecule assignment 
-For every fragment in sorted.bam find scCHIC seq fragments and deduplicate these. Fragments with the same cell barcode, umi, library and strand and starting within a range of 5 bp from each other are assumed to belong to the same molecule. The mnase cut site location is expected to be between the first base (Usually an A) this A is part of the sequencing adapter, and the second base (Usually a T). The cut site location is recorded into the DS tag. When alleles are specified using -alleles, the molecule assignment is split up by allele, this means that if two fragments map to the same location and share the same umi, but contain SNPs which indicate differing alleles, the reads are not assigned to the same molecule. For every fragment the ligation sequence is recorded into the RZ tag.
+The aim of this step is to, for every fragment in sorted.bam find scCHIC seq fragments and assign them to a molecule. This can later be used for deduplication. Fragments with the same cell barcode, umi, library and strand and starting within a range of 5 bp from each other are assumed to belong to the same molecule. The mnase cut site location is expected to be between the first base (Usually an A) this A is part of the sequencing adapter, and the second base (Usually a T). The cut site location is recorded into the DS tag. When alleles are specified using -alleles, the molecule assignment is split up by allele, this means that if two fragments map to the same location and share the same umi, but contain SNPs which indicate differing alleles, the reads are not assigned to the same molecule. For every fragment the ligation sequence is recorded into the RZ tag.
 ```
 universalBamTagger.py --chic --ftag -moleculeRadius 5  -o ./tagged sorted.bam
 ```
+### Technical explanation
+The MNase cuts around locations where a selected histone mark is present, preferably between A/T bases. The digested fragments are ligated to the blunt end of the adapter. 
+The cut site is defined as the genomic mapping location of the second base in read 1. In case of mapping to the antisense strand this corresponds to the before last base of the read 1 sequence stored in the BAM file. The ligation motif is defined as the two bases flanking the MNase cut site. 
+
+The starting location of R2 a result of random priming, this means that for a single molecule there can be multiple mapping locations for R2 which are indicative of multiple RT copies from the same RNA template.
+
 ## Count table
+The locations of the MNase cut sites can be binned into bins of a given size. In this example 100kb
+The minMQ parameter defines what the lowest mapping quality for a molecule should be to be counted.
+The -bin parameter defines the size of every bin
+The -sampleTags parameter defines what row identifiers the resulting table should have. If you would like to know the associated barcode you would use "BC" instead of "SM". 
+The --dedup flag makes sure every molecule is counted only once, if this flag is not specified every fragment in the BAM file with a DS tag (Which is a valid scCHIC site) will be counted.
 
 ```
-bamToCountTable.py -minMQ 30 ./tagged/sorted.bam -o ./count_table.csv -sampleTags SM -bin 10_000 -binTag DS --dedup
+bamToCountTable.py -minMQ 30 ./tagged/sorted.bam -o ./count_table.csv -sampleTags SM -bin 100_000 -binTag DS --dedup
 ```
 
 
