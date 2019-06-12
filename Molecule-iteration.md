@@ -27,14 +27,15 @@ Example molecule: (List of fragment pairs: (R1,R2),(R1,R2)
 Select only molecules from Sample_A, molecules containing SM tag == "Sample_A"
 ```
 with pysam.AlignmentFile('example.bam') as af:
-    for molecule in ut.MoleculeIterator(alignmentfile=af, sample_select='Sample_A':
+    for molecule in ut.MoleculeIterator(alignmentfile=af, sample_select='Sample_A'):
         pass
 ```
 
 Select only molecules from Sample_A, Sample_B or Sample_X. Any iterable can be used, like a list or set.
 ```
 with pysam.AlignmentFile('example.bam') as af:
-    for molecule in ut.MoleculeIterator(alignmentfile=af, sample_select=set(('Sample_A','Sample_B','Sample_X')):
+    for molecule in ut.MoleculeIterator(alignmentfile=af, 
+                                        sample_select=set(('Sample_A','Sample_B','Sample_X')):
         pass
 ```
 
