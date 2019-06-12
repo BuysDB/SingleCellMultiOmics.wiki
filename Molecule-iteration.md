@@ -38,6 +38,15 @@ with pysam.AlignmentFile('example.bam') as af:
                                         sample_select=set(('Sample_A','Sample_B','Sample_X'))):
         pass
 ```
+### Molecule assignment Hamming distance
+To allow for some sequencing errors in the unique molecular identifier (UMI).
+
+Allow a single base to be different in assigning reads to a molecule:
+```
+with pysam.AlignmentFile('example.bam') as af:
+    for molecule in ut.MoleculeIterator(alignmentfile=af,umi_hamming_distance=1):
+        pass
+```
 
 ## Random primers
 The placement and sequence of the random primer is informative about how many reverse transcription reactions captured the molecule. 
