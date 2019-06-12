@@ -13,7 +13,7 @@ with pysam.AlignmentFile('example.bam') as af:
         if len(molecule)>=3: # Select a molecule with at least 3 fragments of evidence
             break
 ```
-
+### Molecule data structure
 Example molecule: (List of fragment pairs: (R1,R2),(R1,R2)
 ```
 [(<pysam.libcalignedsegment.AlignedSegment at 0x7fb2d79378e8>,
@@ -22,7 +22,7 @@ Example molecule: (List of fragment pairs: (R1,R2),(R1,R2)
   <pysam.libcalignedsegment.AlignedSegment at 0x7fb2d7c83408>)]
 ```
 
-# Getting molecules from one or more selected samples:
+### Molecule sample selection
 
 Select only molecules from Sample_A, molecules containing SM tag == "Sample_A"
 ```
@@ -38,7 +38,7 @@ with pysam.AlignmentFile('example.bam') as af:
         pass
 ```
 
-# Random primers
+## Random primers
 The placement and sequence of the random primer is informative about how many reverse transcription reactions captured the molecule. 
 The following code obtains all reverse transcription reactions and associated reads for one molecule:
 ```
