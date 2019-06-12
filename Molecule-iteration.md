@@ -35,7 +35,7 @@ Select only molecules from Sample_A, Sample_B or Sample_X. Any iterable can be u
 ```
 with pysam.AlignmentFile('example.bam') as af:
     for molecule in ut.MoleculeIterator(alignmentfile=af, 
-                                        sample_select=set(('Sample_A','Sample_B','Sample_X')):
+                                        sample_select=set(('Sample_A','Sample_B','Sample_X'))):
         pass
 ```
 
