@@ -48,7 +48,7 @@ with pysam.AlignmentFile('example.bam') as af:
         pass
 ```
 
-## Random primers
+## Random primers / RT reactions
 The placement and sequence of the random primer is informative about how many reverse transcription reactions captured the molecule. 
 The following code obtains all reverse transcription reactions and associated reads for one molecule:
 ```
