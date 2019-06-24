@@ -93,5 +93,3 @@ The genomic regions can also be defined by a 4-column tab-delimited bed file by 
 bamToCountTable.py --filterXA -minMQ 50 inbam.bam -o count_table.csv -sampleTags SM -joinedFeatureTags reference_name --dedup -bedfile genome_regions.bed
 ```
 
-```
-
