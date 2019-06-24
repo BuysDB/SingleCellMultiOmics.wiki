@@ -87,7 +87,7 @@ bamToCountTable.py -sliding 50_000 --filterXA -minMQ 30 ./tagged/sorted.bam -o .
 
 ### Genomic regions defined by a bedfile
 
-The genomic regions can also be defined by a 4-column tab-delimited bed file by specifying `--bedFile`. Each row in the file has chromosome, start, end, and name.
+The genomic regions can also be defined by a 4-column tab-delimited bed file by specifying `--bedFile`. Each row in the file has chromosome, start, end, and name of row (e.g., gene name).
 
 ```
 bamToCountTable.py --filterXA -minMQ 50 inbam.bam -o count_table.csv -sampleTags SM -joinedFeatureTags reference_name --dedup -bedfile genome_regions.bed
