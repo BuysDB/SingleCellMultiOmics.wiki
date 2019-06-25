@@ -14,7 +14,7 @@ pip install -e ./HandleLimiter  -e ./pysamiterators  -e ./SingleCellMultiOmics
 pip install --install-option test
 ```
 Or
-un tests:
+run tests:
 ```
 python setup.py test
 ```
