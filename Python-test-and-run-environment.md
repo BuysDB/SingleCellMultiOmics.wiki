@@ -9,4 +9,12 @@ git clone https://github.com/BuysDB/SingleCellMultiOmics
 
 pip install -e ./HandleLimiter  -e ./pysamiterators  -e ./SingleCellMultiOmics
 ```
-
+# Run tests:
+```
+pip install --install-option test
+```
+Or
+un tests:
+```
+python setup.py test
+```
