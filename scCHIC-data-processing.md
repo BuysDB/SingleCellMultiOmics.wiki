@@ -43,7 +43,7 @@ cutadapt -o trimmed.R1.fastq.gz -p trimmed.R2.fastq.gz demultiplexedR1.fastq.gz 
 ## Mapping
 The trimmed fastq files can now be mapped using a mapper of your choice. In this example we will use BWA.
 ```
-bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -Sb - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
+bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -b - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
 mv ./sorted.unfinished.bam ./sorted.bam; 
 samtools index ./sorted.bam; rm ./unsorted.bam;
 ```
