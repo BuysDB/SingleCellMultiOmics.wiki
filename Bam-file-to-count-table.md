@@ -14,4 +14,5 @@
 ### Bin molecules in 250kb bins  ```-bin 250_000```  with a sliding window of 50kb ```-sliding 50_000``` where the location is determined by the starting position of the read ```-binTag reference_start```, ignore reads with alternative hits ```--filterXA``` and mapping quality below 60 ```-minMQ 60```
 ```bamToCountTable.py  test.bam -joinedFeatureTags reference_name -minMQ 60 --filterXA --dedup -binTag reference_start -bin 250_000 -o molecules_binned_250k_sliding_50k.csv```
 
-
+### Count amount of mapping reads per contig per cell, distribute multi mapping reads
+```bamToCountTable.py  test.bam -joinedFeatureTags reference_name --divideMultimapping  -o counts.csv```
