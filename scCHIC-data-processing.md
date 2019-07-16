@@ -1,4 +1,4 @@
-To obtain a count table the following steps have to performed:
+To obtain a count table the following steps have to be performed:
 - Demultiplexing 
 - Adapter trimming
 - Mapping
