@@ -10,10 +10,9 @@ source ./singlecellmultiomicsenv/bin/activate
 git clone https://github.com/BuysDB/SingleCellMultiOmics
 # Install the package
 pip install ./SingleCellMultiOmics
-```
 # Run tests:
-
-```
 cd SingleCellMultiOmics
 python setup.py test
 ```
+
+
