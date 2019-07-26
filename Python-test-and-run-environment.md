@@ -12,6 +12,7 @@ git clone https://github.com/BuysDB/SingleCellMultiOmics
 pip install ./SingleCellMultiOmics
 # Update some packages:
 pip install --upgrade setuptools pytest
+pip install https://github.com/BuysDB/pysamiterators/archive/master.zip
 # Run tests:
 cd SingleCellMultiOmics
 python setup.py test
