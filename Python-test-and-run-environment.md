@@ -1,5 +1,5 @@
 ```
-# Load python 3.6 executable from which to construct our own environment, this line is only for people using the UMC Utrecht HPC.
+# Load python 3.6 executable from which to construct our own environment, this line is only applicable for people using the UMC Utrecht HPC.
 module load python/3.6.1
 # Construct the environment:
 virtualenv -p `which python3` singlecellmultiomicsenv
