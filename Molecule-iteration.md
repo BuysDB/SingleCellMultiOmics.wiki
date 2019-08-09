@@ -5,7 +5,6 @@ import singlecellmultiomics.fragment
 import pysamiterators
 alignments = pysam.AlignmentFile('my_bam.bam')
 reference = pysamiterators.iterators.CachedFasta( pysam.FastaFile('my_reference.fasta' ) )
-taps = singlecellmultiomics.molecule.TAPS(reference=reference)
 
 with pysam.AlignmentFile('output.bam' , "wb",header=alignments.header) as output:
     for i,molecule in  enumerate( 
