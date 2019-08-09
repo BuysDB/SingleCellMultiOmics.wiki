@@ -16,7 +16,6 @@ with pysam.AlignmentFile('output.bam' , "wb",header=alignments.header) as output
                     'reference':reference,
                     'site_has_to_be_mapped':True
                 }      
-            , contig=contig
             )):
         molecule.write_pysam(output)
 ```
