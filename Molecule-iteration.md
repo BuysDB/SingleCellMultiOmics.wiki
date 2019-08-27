@@ -39,6 +39,6 @@ If the VCF file contains more than two samples use the `select_samples` argument
 ```
 allele_resolver = singlecellmultiomics.alleleTools.AlleleResolver('my_variants.vcf', select_samples=['AlleleA','AlleleB'],lazyLoad=True)
 ```
-Then we can set up the molecule iterator as usual, and use the `Molecule.get_allele(allele)` to obtain the allele.
+Then we can set up the molecule iterator as usual, and use the `molecule.get_allele(allele_resolver)` to obtain the allele.
 
 
