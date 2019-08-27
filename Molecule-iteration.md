@@ -37,7 +37,10 @@ To obtain the allele for your molecules you will need a VCF file which contains 
 Then we can prepare the AlleleResolver which will try to assign an allele to a molecule.
 If the VCF file contains more than two samples use the `select_samples` argument to select to which alleles the molecule should be assigned.
 ```
-allele_resolver = singlecellmultiomics.alleleTools.AlleleResolver('my_variants.vcf', select_samples=['AlleleA','AlleleB'],lazyLoad=True)
+allele_resolver = singlecellmultiomics.alleleTools.AlleleResolver(
+          'my_variants.vcf', 
+          select_samples=['AlleleA','AlleleB'],
+          lazyLoad=True)
 ```
 Then we can set up the molecule iterator as usual, and use the `molecule.get_allele(allele_resolver)` to obtain the allele.
 
