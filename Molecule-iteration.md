@@ -29,3 +29,16 @@ with pysam.AlignmentFile('output.bam' , "wb",header=alignments.header) as output
             )):
         molecule.write_pysam(output)
 ```
+
+
+## Obtain the allele 
+To obtain the allele for your molecules you will need a VCF file which contains variants which can be used to distinguish the alleles.
+
+Then we can prepare the AlleleResolver which will try to assign an allele to a molecule.
+If the VCF file contains more than two samples use the `select_samples` argument to select to which alleles the molecule should be assigned.
+```
+allele_resolver = singlecellmultiomics.alleleTools.AlleleResolver('my_variants.vcf', select_samples=['AlleleA','AlleleB'],lazyLoad=True)
+```
+Then we can set up the molecule iterator as usual, and use the `Molecule.get_allele(allele)` to obtain the allele.
+
+
