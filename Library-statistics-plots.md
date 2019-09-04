@@ -66,7 +66,7 @@ The following statistics are calculated:
             PlateStatistic
             ScCHICLigation
 ```
-The code for these statistics are defined in [singlecellmultiomics/statistic](https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/statistic)
+The code for these statistics are defined at [singlecellmultiomics/statistic](https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/statistic)
            
 
 
