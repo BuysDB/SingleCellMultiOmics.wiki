@@ -41,7 +41,8 @@ cutadapt -o trimmed.R1.fastq.gz -p trimmed.R2.fastq.gz demultiplexedR1.fastq.gz 
 ```
 
 ## Mapping
-The trimmed fastq files can now be mapped using a mapper of your choice. In this example we will use BWA.
+The trimmed fastq files can now be mapped using a mapper of your choice. In this example we will use BWA.If you are mapping to a SNP masked genome use Bowtie or STAR.
+
 ```
 bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -b - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
 mv ./sorted.unfinished.bam ./sorted.bam; 
