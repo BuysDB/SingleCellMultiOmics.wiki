@@ -64,6 +64,8 @@ if you want only unique reads supply ```--dedup```
 
 The starting location of read 2 of every fragment is the result of random priming, this means that for a single molecule there can be multiple mapping locations for R2 which are indicative of multiple RT copies from the same RNA template. The random hexamer sequence is stored in the ```rS``` tag and the random primer starting coordinate is stored in the ```rP``` tag. Read [Molecule-iteration](https://github.com/BuysDB/SingleCellMultiOmics/wiki/Molecule-iteration) for more information about accessing RT reactions and molecules in Python.
 
+## Statistics
+Read the [Library-statistics-plots](https://github.com/BuysDB/SingleCellMultiOmics/wiki/Library-statistics-plots) page for information about library quality statistics.
 
 ## Count table
 The locations of the NLA cut sites can be binned into bins of a given size. In this example 250kb
