@@ -51,7 +51,7 @@ samtools index ./sorted.bam; rm ./unsorted.bam;
 ## Molecule assignment 
 The aim of this step is to, for every fragment in sorted.bam find scCHIC seq fragments and assign them to a molecule. This can later be used for deduplication. Fragments with the same cell barcode, umi, library and strand and starting within a range of 5 bp from each other are assumed to belong to the same molecule. The Micrococcal nuclease (MNase) cut site location is expected to be between the first base (Usually an A) this A is part of the sequencing adapter, and the second base (Usually a T). The cut site location is recorded into the DS tag. When alleles are specified using -alleles, the molecule assignment is split up by allele, this means that if two fragments map to the same location and share the same umi, but contain SNPs which indicate differing alleles, the reads are not assigned to the same molecule. For every fragment the ligation sequence is recorded into the RZ tag.
 ```
-universalBamTagger.py --chic --ftag -moleculeRadius 5  -o ./tagged sorted.bam
+bamtagmultiome.py sorted.bam -method chic -o ./tagged.bam 
 ```
 
 ![Single cell chic seq molecule reads](http://buysdb.nl/images/ext/scCHICMolecule.png)
