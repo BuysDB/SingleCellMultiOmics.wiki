@@ -1,3 +1,4 @@
+```
 # Define a name for your environment here (between quotes)
 env_name="singlecellmultiomicsenv"
 
@@ -26,3 +27,4 @@ pip install .
 
 # Run tests, these should all pass! 
 python setup.py test
+```
