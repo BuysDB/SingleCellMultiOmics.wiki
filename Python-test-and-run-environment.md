@@ -7,6 +7,9 @@ virtualenv -p `which python3` singlecellmultiomicsenv
 
 # Activate the environment:
 source ./singlecellmultiomicsenv/bin/activate
+pip install pip --upgrade -U
+pip install setuptools --upgrade -U
+
 # Clone the package:
 git clone https://github.com/BuysDB/SingleCellMultiOmics
 # Install the package
