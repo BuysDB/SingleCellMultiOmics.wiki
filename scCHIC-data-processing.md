@@ -1,3 +1,20 @@
+## All steps described below can be executed by executing a single SnakeMake workflow
+1. Go to the folder containing the raw reads.
+Then run:
+```
+scmo_workflow.py chic
+```
+This creates the Snakefile containing all the required steps and a config file. 
+
+2. Edit the config file (config.json), make sure to set the right path to a reference Fasta file and pick a mapper.
+
+3. Execute the workflow locally by running `snakemake` or run on a cluster by using of the commands shown by `scmo_workflow.py`.
+
+
+
+***
+Here the steps required for executing the pipeline by hand are described
+
 To obtain a count table the following steps have to be performed:
 - Demultiplexing 
 - Adapter trimming
