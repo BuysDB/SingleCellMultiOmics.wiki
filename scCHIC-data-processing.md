@@ -1,4 +1,5 @@
-## All steps described below can be executed by executing a single (SnakeMake workflow)[https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/snakemake_workflows]
+## All steps described below can be executed by executing a single SnakeMake workflow
+
 1. Go to the folder containing the raw reads.
 Then run:
 ```
@@ -11,6 +12,7 @@ This creates the Snakefile containing all the required steps and a config file.
 3. Execute the workflow locally by running `snakemake` or run on a cluster by using of the commands shown by `scmo_workflow.py`.
 
 
+[The workflow code can be found here](https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/snakemake_workflows)
 
 ***
 Here the steps required for executing the pipeline by hand are described
