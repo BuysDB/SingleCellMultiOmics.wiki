@@ -1,4 +1,4 @@
-## All steps described below can be executed by executing a single SnakeMake workflow
+## All steps described below can be executed by executing a single (SnakeMake workflow)[https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/snakemake_workflows]
 1. Go to the folder containing the raw reads.
 Then run:
 ```
