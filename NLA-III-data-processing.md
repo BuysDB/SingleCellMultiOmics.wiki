@@ -3,7 +3,8 @@
 1. Go to the folder containing the raw reads.
 Then run:
 ```
-scmo_workflow.py nlaIII```
+scmo_workflow.py nlaIII
+```
 This creates the Snakefile containing all the required steps and a config file. 
 
 2. Edit the config file (config.json), make sure to set the right path to a reference Fasta file and optionally pick a different mapper or bin sizes.
