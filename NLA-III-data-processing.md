@@ -67,15 +67,19 @@ mv ./sorted.unfinished.bam ./sorted.bam;
 samtools index ./sorted.bam; rm ./unsorted.bam;
 ```
 
-## Molecule assignment 
+## Molecule assignment and mappability annotation
 The aim of this step is to, for every fragment in sorted.bam find NLA fragments and assign them to a molecule. This can later be used for deduplication. Fragments with the same NLA cut site, cell barcode, umi, library and strand are assumed to belong to the same molecule. The NLAIII cut site (CATG) is expected to be present at the start of R1. The cut site location is recorded into the DS tag. Sometimes the read 1 will be shifted a little, for example it will start with ATG, then the cut-site assigned will be the mapping start coordinate +1. When alleles are specified using -alleles, the molecule assignment is split up by allele, this means that if two fragments map to the same location and share the same umi, but contain SNPs which indicate differing alleles, the reads are not assigned to the same molecule. For every fragment the recorded NLAIII sequence is recorded into the RZ tag, (CATG, ATG, TG).
+
+### Mappability annotation (optional)
+In order to get a good estimate of coverage we need to correct for the mappability of the molecules. Bamtagmultiome annotates how well a fragment can be mapped to the `mp` tag. In order to estimate mappability an index is required which can be generated using `createMappabilityIndex.py`
+
 ```
-bamtagmultiome.py sorted.bam -method nla  -o ./tagged.bam
+bamtagmultiome.py sorted.bam -method nla  -o ./tagged.bam -mapfile /references/ref.mappability.stats.bgzf
 ```
 
 If you have phased variants available these can be supplied to add allele information to every molecule:
 ```
-bamtagmultiome.py sorted.bam -method nla  -o ./tagged.bam  -alleles ./allelic_information.vcf.gz
+bamtagmultiome.py sorted.bam -method nla  -o ./tagged.bam  -alleles ./allelic_information.vcf.gz -mapfile /references/ref.mappability.stats.bgzf
 ```
 
 The starting location of read 2 of every fragment is the result of random priming, this means that for a single molecule there can be multiple mapping locations for R2 which are indicative of multiple RT copies from the same RNA template. The random hexamer sequence is stored in the ```rS``` tag and the random primer starting coordinate is stored in the ```rP``` tag. Read [Molecule-iteration](https://github.com/BuysDB/SingleCellMultiOmics/wiki/Molecule-iteration) for more information about accessing RT reactions and molecules in Python.
@@ -84,6 +88,12 @@ The starting location of read 2 of every fragment is the result of random primin
 Read the [Library-statistics-plots](https://github.com/BuysDB/SingleCellMultiOmics/wiki/Library-statistics-plots) page for information about library quality statistics.
 
 ## Count table
+# Latest:
+```
+bamToMethylationAndCopyNumber.py tagged.bam -bin_size 500_000 --cnv -ref /path/to/reference/file.fasta
+```
+
+# Legacy:
 The locations of the NLA cut sites can be binned into bins of a given size. In this example 250kb
 The minMQ parameter defines what the lowest mapping quality for a molecule should be to be counted.
 The --filterXA makes filters reads which map to multiple locations (excludes alternative loci)
