@@ -73,6 +73,7 @@ The aim of this step is to, for every fragment in sorted.bam find NLA fragments 
 ### Mappability annotation (optional)
 In order to get a good estimate of coverage we need to correct for the mappability of the molecules. Bamtagmultiome annotates how well a fragment can be mapped to the `mp` tag. In order to estimate mappability an index is required which can be generated using `createMappabilityIndex.py`
 
+### Run the molecule assignment
 ```
 bamtagmultiome.py sorted.bam -method nla  -o ./tagged.bam -mapfile /references/ref.mappability.stats.bgzf
 ```
