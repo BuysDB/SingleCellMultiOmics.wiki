@@ -23,7 +23,7 @@ This workflow:
 - Trims using cutadapt
 - Maps using STAR, sorts and indexes the reads per library
 - uses featureCounting
-- Tags and demultiplexes
+- Tags and deduplicates
 - Creates count tables for deduplicated and non-deduplicated counts:
        -> Count table containing rows with gene information and columns with cell information 
 
