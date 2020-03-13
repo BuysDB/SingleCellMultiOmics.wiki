@@ -9,3 +9,8 @@ To generate a BAM file for every barcode index (bi):
 To generate a BAM file for every sample/cell (SM):
 
 `bamSplitByTag.py ./original_bam SM -o PER_CELL`
+
+
+To generate a BAM file for every datatype (dt):
+
+`bamSplitByTag.py ./original_bam dt -o BY_DT`
