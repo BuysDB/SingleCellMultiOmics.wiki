@@ -1,6 +1,6 @@
 # Bam file to count table
 
-bamToCountTable.py is a flexible script to convert a BAM file into a table, the rows of the table contain samples and the columns features. The script can extract information from tags and/or any other attribute which can be read out by the PySAM API.
+bamToCountTable.py is a flexible script to convert a BAM file into a table, the rows of the table contain samples and the columns features. The script can extract information from tags and/or any other attribute which can be read out by the [PySAM API](https://pysam.readthedocs.io/en/latest/api.html#pysam.AlignedSegment), such as `is_paired` , `is_duplicate`, `reference_name`, `reference_start`, `reference_end`, `is_qcfail`, `is_read1`, `mapping_quality`.
 
 The -sampleTags argument defines which tags/attributes in the BAM file are used to determine the sample of a read. If multiple tags define the sample, use a comma without a space to separate the tags/attributes.
 
