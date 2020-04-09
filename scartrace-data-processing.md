@@ -61,10 +61,10 @@ cutadapt -o trimmed.R1.fastq.gz -p trimmed.R2.fastq.gz demultiplexedR1.fastq.gz 
 ```
 
 ## Mapping
-The trimmed fastq files can now be mapped using a mapper of your choice. In this example we will use BWA. If you are mapping to a SNP masked genome use Bowtie or STAR.
+The trimmed fastq files can now be mapped using a mapper of your choice. In this example we will use BWA. We have tested mapping with bwa and bowtie2 and although both are possible, bowtie2 does not perform as well as bwa mapping this data. Bwa is also better adapted to mapping reads with indels. Importantly, when we map with bwa, we add the -I flag, defining the expected insert size of our amplicon. Our amplicons are 221/222bp, so we set -I to 220. This prevents a lot of read pairs to map far apart, even though we map to repetetive amplicons. If we do not use this, we see a lot of read pairs where R1 and R2 map to different amplicons.
 
 ```
-bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -Sb - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
+bwa mem -t 4 -I 220 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -Sb - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
 mv ./sorted.unfinished.bam ./sorted.bam; 
 samtools index ./sorted.bam; rm ./unsorted.bam;
 ```
@@ -90,11 +90,19 @@ bamtagmultiome.py -method scartrace -allele_samples C57BL_6NJ,129S1_SvImJ -allel
 ```
 
 ## Quality filtering
-The bam file is filtered based on the mean base quality ('SQ') tag - only reads with a mean base quality above the threshold you set will be stored and used for generating the count table. Everything below this threshold is considered to be noise. By default, the threshold is set at >0.98.
+Two quality filters are included in the pipeline: one is based on the read quality, the other on the maximum allowed insert size.
+First, the bam file is filtered based on the mean base quality ('SQ') tag - only reads with a mean base quality above the threshold you set will be stored and used for generating the count table. Everything below this threshold is considered to be noise. By default, the threshold is set at >0.98.
 
 Example:
 ```
 bamFilter.py {input.bam} -o {output.bam} 'r.has_tag("SQ") and r.get_tag("SQ") > 0.98'
+```
+
+Second, the read is filtered based on the maximum insert size. Since we amplify and map to repetetive regions, it is possible that R1 is mapped to amplicon 1 and R2 to amplicon 2 (or 4 or 7). We already try to reduce this from happening as much as we can by setting specific mapping parameters. This works in most cases, but not all. To filter out any remaining noise created by read pairs not mapping to the same amplicon, we throw out any read pairs with an insert size >1000 (default). You can set the maximum insert size in the config file.
+
+Example:
+```
+bamFilter.py {input.bam} -o {output.bam} 'r.has_tag("fS") and (r.get_tag("fS") < 1000)'
 ```
 
 ## Statistics
