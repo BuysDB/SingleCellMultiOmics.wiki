@@ -3,11 +3,14 @@
 env_name="singlecellmultiomicsenv"
 
 # Load python 3.6 executable from which to construct our own environment
-# this line is only applicable for people using the UMC Utrecht HPC.
+# this line is only applicable for people using the UMC Utrecht HPC:
+# Uncomment if you are:
+# module load python/3.6.1
 
-module load python/3.6.1
 # Construct the environment:
 virtualenv -p `which python3` $env_name 
+# this line is only applicable for people using the UMC Utrecht HPC:
+# Uncomment the next line if you are:
 module unload python/3.6.1
 
 # Activate the environment:
