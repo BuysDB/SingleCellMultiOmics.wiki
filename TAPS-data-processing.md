@@ -66,12 +66,12 @@ All these steps are performed by `bamtagmultiome.py`.
 
 In the most simple approach the reads are assigned to molecules and the molecule consensus is determined by majority voting. Then the methylation calls are recorded following the Bismark specifications.
 ```
-bamtagmultiome.py sorted.bam -ref [reference_fasta_path] -method nla_taps -o tagged.bam 
+bamtagmultiome.py sorted.bam -ref [reference_fasta_path] -method nla_taps -o tagged.bam --multiprocess --consensus
 ```
 
 For haplotype aware calls a vcf with haplotype specific SNPs can be supplied using the -alleles flag.
 ```
-bamtagmultiome.py sorted.bam -ref [reference_fasta_path] -method nla_taps -o tagged.bam -alleles [alleles.vcf.gz] 
+bamtagmultiome.py sorted.bam -ref [reference_fasta_path] -method nla_taps -o tagged.bam -alleles [alleles.vcf.gz]  --multiprocess --consensus
 ```
 The assigned haplotype is stored in the `DA` tag and the evidence for the assignment is stored in the `ap` tag.
 
