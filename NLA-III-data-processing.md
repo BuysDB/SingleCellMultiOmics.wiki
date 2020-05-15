@@ -88,13 +88,14 @@ The starting location of read 2 of every fragment is the result of random primin
 ## Statistics
 Read the [Library-statistics-plots](https://github.com/BuysDB/SingleCellMultiOmics/wiki/Library-statistics-plots) page for information about library quality statistics.
 
-## Count table
-# Latest:
+
+## Copy number estimate
 ```
-bamToMethylationAndCopyNumber.py tagged.bam -bin_size 500_000 --cnv -ref /path/to/reference/file.fasta
+bamCopyNumber.py tagged.bam -bin_size 500_000 -rawmat raw_normalised_counts.csv -rawmatplot raw_counts.png -gcmat gc_corrected_counts.csv -gcmatplot gc_corrected_counts.png  -ref /path/to/reference/file.fasta -threads 20
 ```
 
-# Legacy:
+## Count table
+
 The locations of the NLA cut sites can be binned into bins of a given size. In this example 250kb
 The minMQ parameter defines what the lowest mapping quality for a molecule should be to be counted.
 The --filterXA makes filters reads which map to multiple locations (excludes alternative loci)
