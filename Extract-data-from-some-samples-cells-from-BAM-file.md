@@ -37,6 +37,10 @@ We then run
 This will read reads from `input.bam` and write the reads from the samples listed in extract_test.txt to two bam files: `output_CASE.bam` and `output_CONTROL.bam`. If required you can extract more than two groups at once by specifying more group names in the second column.
 
 ***
+## Extract ALL samples from a bam file into single sample bam files:
+`bamSplitByTag.py input.bam SM -o single_`
+
+***
 ## Using bamFilter.py
 Extracting a subset of reads can be done using `bamFilter.py`.
 
