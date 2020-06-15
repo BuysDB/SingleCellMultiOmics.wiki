@@ -1,3 +1,5 @@
+The following examples assume sample names are encoded in the `SM:` tag present in each bam/sam record.
+
 ## Extract using a file containing the sample names to extract
 
 In this example we will extract reads from two selected cells from `input.bam` to `cell314and315.bam`.
