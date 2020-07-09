@@ -23,6 +23,7 @@ pip install pip setuptools --upgrade
 git clone https://github.com/BuysDB/SingleCellMultiOmics
 cd SingleCellMultiOmics
 # perform update if needed:
+git fetch
 git pull 
 
 # Install the package
