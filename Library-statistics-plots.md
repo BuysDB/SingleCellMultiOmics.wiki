@@ -69,7 +69,7 @@ The following statistics are calculated:
 The code for these statistics are defined at [singlecellmultiomics/statistic](https://github.com/BuysDB/SingleCellMultiOmics/tree/master/singlecellmultiomics/statistic)
 
 ***
-If you don't care about how many raw reads have been lost during the process you can supply a tagged bam 
+If you don't care about how many raw reads have been lost during the mapping and tagging process you can supply a tagged bam 
 file directly into `libraryStatistics.py`
 
 `libraryStatistics.py ./LibraryA/nlatagged/mapped.bam`
