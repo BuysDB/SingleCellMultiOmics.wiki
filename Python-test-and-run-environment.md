@@ -11,7 +11,7 @@ env_name="singlecellmultiomicsenv"
 virtualenv -p `which python3` $env_name 
 # this line is only applicable for people using the UMC Utrecht HPC:
 # Uncomment the next line if you are:
-module unload python/3.6.1
+# module unload python/3.6.1
 
 # Activate the environment:
 source ./$env_name/bin/activate
@@ -32,3 +32,5 @@ pip install .
 # Run tests, these should all pass! 
 python setup.py test
 ```
+
+
