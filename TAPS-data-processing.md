@@ -58,20 +58,16 @@ cutadapt -o trimmed.R1.fastq.gz -p trimmed.R2.fastq.gz demultiplexedR1.fastq.gz 
 ```
 
 ## Mapping
-Use your mapper of preference to map the reads.
+Use your mapper of preference to map the reads. Make sure to use a reference which includes spike-ins.
 
-## Molecule assignment, consensus calling, methylation calling
-
-All these steps are performed by `bamtagmultiome.py`.
-
-In the most simple approach the reads are assigned to molecules and the molecule consensus is determined by majority voting. Then the methylation calls are recorded following the Bismark specifications.
+## Obtain conversion rate
 ```
-bamtagmultiome.py sorted.bam -ref [reference_fasta_path] -method nla_taps -o tagged.bam --multiprocess --consensus
+estimateTapsConversionEfficiency.py ./sorted.bam -o conv_efficiency -ref [reference_fasta_path] -method nla
 ```
 
-For haplotype aware calls a vcf with haplotype specific SNPs can be supplied using the -alleles flag.
+## Extract methylation calls:
 ```
-bamtagmultiome.py sorted.bam -ref [reference_fasta_path] -method nla_taps -o tagged.bam -alleles [alleles.vcf.gz]  --multiprocess --consensus
+tapsTabulator.py -min_phred_score 20 -ref [reference_fasta_path] | gzip > calls.tsv.gz
 ```
-The assigned haplotype is stored in the `DA` tag and the evidence for the assignment is stored in the `ap` tag.
+
 
