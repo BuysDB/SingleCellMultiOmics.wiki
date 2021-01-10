@@ -16,12 +16,12 @@ bamFilter.py input.bam "r.has_tag('dt') and r.get_tag('dt)=='DNA'" -o genome.bam
 
 Extract all reads with an assigned cut site:
 ```
-bamFilter.py input.bam "r.has_tag('DT')" -o with_cut_site.bam 
+bamFilter.py input.bam "r.has_tag('DS')" -o with_cut_site.bam 
 ```
 
 Extract all unique reads with an assigned cut site:
 ```
-bamFilter.py input.bam "r.has_tag('DT') and not r.is_duplicate" -o with_cut_site_unique.bam 
+bamFilter.py input.bam "r.has_tag('DS') and not r.is_duplicate" -o with_cut_site_unique.bam 
 ```
 
 Extract all unmethylated RNA reads from a mixed type file:
