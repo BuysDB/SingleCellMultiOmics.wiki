@@ -15,6 +15,16 @@ The following line extracts all DNA reads from a mixed type file:
 bamFilter.py input.bam "r.has_tag('dt') and r.get_tag('dt)=='DNA'" -o genome.bam 
 ```
 
+The following line extracts all reads with a assigned cut site:
+```
+bamFilter.py input.bam "r.has_tag('DT')" -o with_cut_site.bam 
+```
+
+The following line extracts all unique reads with a assigned cut site:
+```
+bamFilter.py input.bam "r.has_tag('DT') and not r.is_duplicate" -o with_cut_site_unique.bam 
+```
+
 The following line extracts all unmethylated RNA reads from a mixed type file:
 ```
 bamFilter.py input.bam "r.has_tag('dt') and r.get_tag('dt)=='RNA' and not r.has_tag('MC') or read.get_tag('MC')==0" -o transcriptome_without_methylation.bam 
