@@ -9,17 +9,17 @@ Extract all transcriptome reads from a mixed type file:
 ```
 bamFilter.py input.bam "r.has_tag('dt') and r.get_tag('dt)=='RNA'" -o transcriptome.bam 
 ```
-Extracts all DNA reads from a mixed type file:
+Extract all DNA reads from a mixed type file:
 ```
 bamFilter.py input.bam "r.has_tag('dt') and r.get_tag('dt)=='DNA'" -o genome.bam 
 ```
 
-Extracts all reads with a assigned cut site:
+Extract all reads with an assigned cut site:
 ```
 bamFilter.py input.bam "r.has_tag('DT')" -o with_cut_site.bam 
 ```
 
-Extract all unique reads with am assigned cut site:
+Extract all unique reads with an assigned cut site:
 ```
 bamFilter.py input.bam "r.has_tag('DT') and not r.is_duplicate" -o with_cut_site_unique.bam 
 ```
