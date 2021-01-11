@@ -67,7 +67,7 @@ estimateTapsConversionEfficiency.py ./sorted.bam -o conv_efficiency -ref [refere
 
 ## Extract methylation calls:
 ```
-tapsTabulator.py -min_phred_score 20 -ref [reference_fasta_path] | gzip > calls.tsv.gz
+tapsTabulator.py sorted.bam -min_phred_score 20 -ref [reference_fasta_path] | gzip > calls.tsv.gz
 ```
 
 
