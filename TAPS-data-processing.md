@@ -5,12 +5,6 @@ Add paper and protocol information
 
 # Data processing
 
-To obtain a count table the following steps have to be performed:
-- Demultiplexing 
-- Adapter trimming
-- Mapping
-- Molecule assignment
-- Count table generation
 
 ## Install package
 As described on the main page, install singlecellmultiomics package.
