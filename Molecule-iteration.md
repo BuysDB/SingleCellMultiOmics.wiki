@@ -1,10 +1,10 @@
 The SingleCellMultiOmics API heavily relies on the Molecule object.
 
-A [Molecule](https://singlecellmultiomics.readthedocs.io/en/latest/source/singlecellmultiomics.molecule.html#module-singlecellmultiomics.molecule.molecule) is a entity which usually represents a single molecule in an experiment. There can be one or more read Fragments associated to the Molecule. 
+A [Molecule](https://singlecellmultiomics.readthedocs.io/en/latest/source/singlecellmultiomics.molecule.html#module-singlecellmultiomics.molecule.molecule) is a entity which usually represents a single molecule in an experiment. The Molecule is a class which refers to the original molecular template (DNA/RNA). Usually the original template molecule is amplified and sequenced, resulting in one or more sequenced fragments which are evidence for the existence and properties of the Molecule.
 
-A [Fragment](https://singlecellmultiomics.readthedocs.io/en/latest/source/singlecellmultiomics.fragment.html#module-singlecellmultiomics.fragment.fragment) holds one or more reads which where sequenced as part of a single fragment. This is usually read 1 and read 2 of a Illumina read. The reads are stored as PySAM objects.
+A [Fragment](https://singlecellmultiomics.readthedocs.io/en/latest/source/singlecellmultiomics.fragment.html#module-singlecellmultiomics.fragment.fragment) holds one or more reads which where sequenced as part of a single fragment. This is usually read 1 and read 2 of a Illumina read. The reads are stored as PySAM objects. 
 
-How fragments are associated to molecules is protocol specific. A variety of classes encode ways of associating fragments to molecules. 
+How fragments are associated to molecules is protocol specific. A variety of classes encode ways of associating fragments to molecules. Usually a combination of the unique molecular identifier (UMI) and mapping coordinates of the fragments are used to associate fragments to a molecule.
 
 The example below iterates over all NLAIII molecules in `my_bam.bam` and writes valid molecules to `output.bam`
 
