@@ -58,6 +58,7 @@ Use your mapper of preference to map the reads. Make sure to use a reference whi
 ```
 estimateTapsConversionEfficiency.py ./sorted.bam -o conv_efficiency -ref [reference_fasta_path] -method nla
 ```
+`conv_efficiency` is the name of the output folder.
 
 ## Extract methylation calls:
 ```
