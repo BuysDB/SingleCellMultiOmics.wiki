@@ -58,11 +58,40 @@ Use your mapper of preference to map the reads. Make sure to use a reference whi
 ```
 estimateTapsConversionEfficiency.py ./sorted.bam -o conv_efficiency -ref [reference_fasta_path] -method nla
 ```
-`conv_efficiency` is the name of the output folder.
+`conv_efficiency` is prefix of the output files.
 
 ## Extract methylation calls:
 ```
 tapsTabulator.py sorted.bam -min_phred_score 20 -ref [reference_fasta_path] | gzip > calls.tsv.gz
 ```
+
+## Create bigwig files of CpG methylation:
+Bigwig files allow for visualisation of the methylation levels in a genome browser and allow for quick access of various statistics.
+
+### Create bulk track, 400bp bins: (20 threads)
+
+`bam_to_methylation_bw.py sorted.bam -o BULK_bw -method nla -t 20 -bin_size 400`
+
+### Psuedobulk
+create a CSV file with two columns, the first is the barcode index (BI tag) and the second the pseudobulk you want to assign to, for example:
+```2,cluster_A
+3,cluster_A
+4,cluster_A
+5,cluster_A
+6,cluster_A
+7,cluster_B
+8,cluster_B
+9,cluster_B
+10,cluster_B
+11,cluster_B
+```
+(Stored in `my.csv`)
+
+`bam_to_methylation_bw.py sorted.bam -o PSEUDO_bw -pseudobulk_BI_csv my.csv -method nla -t 20`
+
+This generates beta big wigs for each pseudobulk (cluster_A, and cluster_B).
+
+### Single cell bigwig
+`bam_to_methylation_bw.py sorted.bam --single_sample -o SINGLE_bw  -method nla -t 20`
 
 
