@@ -60,6 +60,9 @@ estimateTapsConversionEfficiency.py ./sorted.bam -o conv_efficiency -ref [refere
 ```
 `conv_efficiency` is prefix of the output files.
 
+`conv_efficiency_conversions_lambda.csv`
+First column is the library, second is cell index, third is the amount of mismatches to the reference excluding C's, the other columns contains the estimated conversion efficiency for each CpG motif.
+
 ## Extract methylation calls:
 ```
 tapsTabulator.py sorted.bam -min_phred_score 20 -ref [reference_fasta_path] | gzip > calls.tsv.gz
