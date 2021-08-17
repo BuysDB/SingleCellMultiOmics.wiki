@@ -53,8 +53,15 @@ cutadapt -o trimmed.R1.fastq.gz -p trimmed.R2.fastq.gz demultiplexedR1.fastq.gz 
 
 ## Mapping
 Use your mapper of preference to map the reads. Make sure to use a reference which includes spike-ins.
+### Example using BWA mem to map the reads:
+```
+bwa mem -t 4 -M {your.reference} trimmed.R1.fastq.gz trimmed.R2.fastq.gz | samtools view -b - > ./unsorted.bam; samtools sort -T ./temp_sort -@ 4 ./unsorted.bam > ./sorted.unfinished.bam; 
+mv ./sorted.unfinished.bam ./sorted.bam; 
+samtools index ./sorted.bam; rm ./unsorted.bam;```
+```
 
 ## Obtain conversion rate
+Some of the methylated bases will not be converted by TAPs. The efficiency of the TAPs conversion can be estimated using a fully methylated spike-in. The resulting conversion efficiency can then be estimated:
 ```
 estimateTapsConversionEfficiency.py ./sorted.bam -o conv_efficiency -ref [reference_fasta_path] -method nla
 ```
