@@ -123,7 +123,7 @@ bamToCountTable.py -sliding 50_000 -minMQ 30 ./tagged/sorted.bam -o ./count_tabl
 
 ## Variant calling
 The generated BAM file(s) contain a read group for each cell and are directly compatible with at least BCFtools, FreeBayes and GATK.
-Once variant calling is completed with one of those callers absence and presence of variants can sometimes be determined by phasing with heterozygous germline variants. For this the script `bamExtractVariants.py` can be used. This proces requires a VCF file with germline variants.
+Once variant calling is completed with one of those callers. Absence and presence of variants be determined by phasing with heterozygous germline variants. For this the script `bamExtractVariants.py` can be used. This process requires a VCF file with germline variants.
  
 
 
